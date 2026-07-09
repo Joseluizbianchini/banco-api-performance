@@ -16,16 +16,7 @@ export const options = {
 };
 
 export default function () {
-  const url = 'http://localhost:3000/login';
-  const payload = JSON.stringify(postLogin);
 
-  const params = {
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  };
-
-  const resposta = http.post(url, payload, params);
 
   check(resposta, {
     'validar que o Status é 200': (r) => r.status === 200,

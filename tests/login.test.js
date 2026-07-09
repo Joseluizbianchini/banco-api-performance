@@ -1,4 +1,5 @@
 import http from 'k6/http';
+import { pegarBaseURL } from '../utils/variaveis.js';
 import { check, sleep } from 'k6';
 
 const postLogin = JSON.parse(open('../fixtures/postLogin.json'));
@@ -16,7 +17,16 @@ export const options = {
 };
 
 export default function () {
+  const url = pegarBaseURL() + '/login';
+  const payload = JSON.stringify(postLogin);
 
+  const params = {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  };
+
+  const resposta = http.post(url, payload, params);
 
   check(resposta, {
     'validar que o Status é 200': (r) => r.status === 200,

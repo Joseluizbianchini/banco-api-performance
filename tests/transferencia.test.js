@@ -1,6 +1,7 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { obterToken } from '../helpers/autenticacao.js';
+import { pegarBaseURL } from '../utils/variaveis.js';
 const postLogin = JSON.parse(open('../fixtures/postLogin.json'));
 
 export const options = {
@@ -9,7 +10,7 @@ export const options = {
 
 export default function () {
   const token = obterToken();
-  const url = 'http://localhost:3000/transferencia';
+  const url = pegarBaseURL() + '/transferencia';
   const payload = JSON.stringify({
     contaOrigem: 1,
     contaDestino: 2,
@@ -25,9 +26,11 @@ export default function () {
         }
     };
 
-    let res = hhtp.post(url, payload, params);
+    let res = http.post(url, payload, params);
 
     check(res, {
         'status is 201': (res) => res.status === 201,
     });
+
+    sleep(1);
 }
